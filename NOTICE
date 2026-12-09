@@ -1,11 +1,13 @@
 NvLDPC-WSH — LDPC error-correcting code IP for NVM storage systems
-Copyright 2012-2026 Sheng-Han Wu (WuShengHan)
+Copyright 2012-2026 Wu ShengHan
 
-This product includes hardware design source developed by Sheng-Han Wu.
+This product includes the NvLDPC-WSH Verilog IP and its AVX-C reference
+model (libwsh.so), developed by Wu ShengHan.
 Source: https://github.com/WuShengHan/NvLDPC-WSH
 
 Licensed under the Apache License, Version 2.0 with the Solderpad Hardware
 License v2.1 wraparound terms (SPDX: Apache-2.0 WITH SHL-2.1).
+The software components (libwsh.so, colab_run.ipynb) are under Apache-2.0.
 You may obtain a copy of the terms at:
   - LICENSE              (Apache License 2.0, full text)
   - SOLDERPAD-2.1.txt    (Solderpad Hardware License v2.1)
@@ -13,7 +15,7 @@ You may obtain a copy of the terms at:
 
 Suggested attribution for product documentation:
   "This product includes NvLDPC-WSH, an open-source Verilog IP developed by
-   Sheng-Han Wu (https://github.com/WuShengHan/NvLDPC-WSH), licensed under
+   Wu ShengHan (https://github.com/WuShengHan/NvLDPC-WSH), licensed under
    Apache-2.0 WITH SHL-2.1."
 
 The name "NvLDPC-WSH" and any associated logos are not licensed for use in

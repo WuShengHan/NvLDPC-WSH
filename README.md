@@ -2,10 +2,10 @@
 A production-ready LDPC verilog IP for NVM storage systems. Free for academic, evaluation and product use; If this IP is helpful to you, please drop me an email and cite this repo .
 
 # Spec in this repo
-This repor provides verilog ip with two modes to support TLC/QLC NAND controller
+This repo provides verilog ip with two modes to support TLC/QLC NAND controller
 
 # File list
-Only one file is named as ldpc_wsh.v, that is synthesizable in ASIC/FPGA
+The synthesizable RTL (ASIC/FPGA) will be published at `rtl/ldpc_wsh.v`.
 
 # FAQ
 FAQ.md would list questions about how to use ip
@@ -31,7 +31,7 @@ Apache-2.0 instead.
 | Component | Files | License |
 | --- | --- | --- |
 | Verilog RTL | `rtl/*.v` | Apache-2.0 WITH SHL-2.1 |
-| C++ testbench / demo | `*.cpp`, `**.ipynb` | Apache-2.0 |
+| C++ testbench / demo | `*.cpp`, `**.ipynb`, `libwsh.so` | Apache-2.0 |
 | Figures & docs | `results/*.png`, `*.md` | CC-BY-4.0 |
 
 Code examples inside documentation are licensed under the same terms as the
