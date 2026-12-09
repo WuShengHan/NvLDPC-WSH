@@ -1,0 +1,23 @@
+NvLDPC-WSH — LDPC-WSH error correcting code IP 
+Copyright 2026 WSH
+
+This product includes hardware design source developed by <YOUR NAME>.
+Source: https://github.com/WuShengHan/NvLDPC-WSH/
+
+Licensed under the Apache License, Version 2.0 with the Solderpad Hardware
+License v2.1 wraparound terms (SPDX: Apache-2.0 WITH SHL-2.1).
+You may obtain a copy of the terms at:
+  - LICENSE              (Apache License 2.0, full text)
+  - SOLDERPAD-2.1.txt    (Solderpad Hardware License v2.1)
+  - https://solderpad.org/licenses/SHL-2.1/
+
+Suggested attribution for product documentation:
+  "This product includes <IP NAME>, an open-source Verilog IP developed by
+   Wu ShengHan (https://github.com/WuShengHan/NvLDPC-WSH/), licensed under
+   Apache-2.0 WITH SHL-2.1."
+
+The name "NvLDPC-WSH" and any associated logos are not licensed for use in
+product names, branding or endorsement (Apache License 2.0, Section 6).
+
+This design is provided "AS IS", WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND. See Section 7 and 8 of the Apache License 2.0.
