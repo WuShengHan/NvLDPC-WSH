@@ -2,10 +2,10 @@
 A production-ready LDPC verilog IP for NVM storage systems. Free for academic, evaluation and product use; If this IP is helpful to you, please drop me an email and cite this repo .
 
 # Spec in this repo
-This repor gives verilog ip with two modes to support TLC/QLC NAND controller
+This repor provides verilog ip with two modes to support TLC/QLC NAND controller
 
 # File list
-Only one file is named as ldpc_wsh.v, that is synthesizable in AISC/FPGA
+Only one file is named as ldpc_wsh.v, that is synthesizable in ASIC/FPGA
 
 # FAQ
 FAQ.md would list questions about how to use ip
@@ -25,6 +25,17 @@ extends the licensed rights to design rights and semiconductor topographies,
 and explicitly treats netlists, FPGA bitstreams and mask works as "Object"
 form. At your option, you may treat this work as licensed under plain
 Apache-2.0 instead.
+
+## License scope
+
+| Component | Files | License |
+| --- | --- | --- |
+| Verilog RTL | `rtl/*.v` | Apache-2.0 WITH SHL-2.1 |
+| C++ testbench / demo | `*.cpp`, `**.ipynb` | Apache-2.0 |
+| Figures & docs | `results/*.png`, `*.md` | CC-BY-4.0 |
+
+Code examples inside documentation are licensed under the same terms as the
+corresponding source files, not CC-BY-4.0.
 
 ## What you may do
 
@@ -50,7 +61,7 @@ please keep the following line in your product documentation, datasheet or
 "about" page:
 
 > This product includes **NvLDPC-WSH**, an open-source Verilog IP developed by
-> **WuShengHan** (https://github.com/WuShengHan/NvLDPC-WSH), licensed under
+> **Wu ShengHan** (https://github.com/WuShengHan/NvLDPC-WSH), licensed under
 > Apache-2.0 WITH SHL-2.1.
 
 Please do not strip the file headers, the `NOTICE` file or this attribution.

@@ -74,7 +74,7 @@ did not exist.
 
 APPENDIX
 
-Copyright [2026] [WuShengHan/ ShengHan Wu from Taiwan]
+Copyright Copyright [yyyy] [name of copyright owner]
 
 SPDX-License-Identifier: Apache-2.0 WITH SHL-2.1
 
