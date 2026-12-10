@@ -43,7 +43,7 @@ More parity supports are always possible when enough due-area budget. Each parit
 | X | 1KB+... | Not in this repo |
 
 ## How to run
-It is convient to run in browser from https://colab.research.google.com/github/WuShengHan/NvLDPC-WSH/blob/main/colab_run.ipynb . Or you may build this by you own env.
+It is convient to run in browser from https://colab.research.google.com/github/WuShengHan/NvLDPC-WSH/blob/main/NvLDPC-WSH.ipynb . Or you may build this by you own env.
 
 ### Q1 What is need to be noted on your own product if use this ip ?
 cite this repo. Put thee sentence in all your document
