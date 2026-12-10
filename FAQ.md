@@ -50,14 +50,22 @@ cite this repo. Put thee sentence in all your document
 " ECC ip is from https://github.com/WuShengHan/NvLDPC-WSH "
 
 ### Q2 What is burst error simulation?
+burst error is bit flip continously circularly in codeword to test extreme cases. It records burst_start from position of codeword and try to maximize burst_num and shorten decoding latency.
+False positve (mis-correction) may frequently happen that requires CRC scheme to double confirm data. The latency figure would hint the decoding strategy for various implementations.
 
 ### Q3 How to run soft-input simulation?
+- enc0_h1s2 set to 2
+- give user data from hb_in, and soft data from sb_in.
+- {hb_in[ii], sb_in[ii+64] , sb_in[ii], where ii= 0~63 } = jj are grouped into 3b-idx and mapped to LLR value llr_sb[jj*4+3:jj*4], where 3bit jj = 0~7.
+- Thanks to inside 2-bit calculating in decoder, so llr_sb settings are really simple.
+- so the other tedious work is to discover soft data distribution by ratio_strong_error and ratio_strong_correct
 
 ### Q4 What is need to be checked before start your product development ?
--- Make sure how to run encoding, hard/soft decoding flow. 
--- trigger clear and monitor out_done or pre_done(this will greatly helps). 
--- syn/apr note: all are true path except these signals: max_iter, llr_sb, magic_dec , enc0_h1s2, which_code, are static that must keep unchanged when triggering clear.
--- encoder pins have no action when enc0_h1s2!=0, so decoder pins are the same.
+- Make sure encoding, decoding flow. Trigger clear and monitor out_done or pre_done(this will greatly helps). 
+- Add your own CRC dectecting flow for double checking data
+- pad zero bits to fit nand pages, and strip zero bits before decoding.
+- syn/apr note: all are true path except these static signals: max_iter, llr_sb, magic_dec , enc0_h1s2, which_code, are that must keep unchanged when triggering clear.
+- encoder pins have no action when enc0_h1s2!=0, so decoder pins are the same.
 
 ### Q5 I want pure verlog testbench?
 Yeah, this task from verilator-cpp to verilog testbench is quite easy by AI. Remember verification criterion is long-time running, over terabyte testing and let re-produce flow possible if you suspect any questions or double check data generation.
