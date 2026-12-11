@@ -253,7 +253,7 @@ configuration or re-targeting exercise:
 
 | Goal | Lever | Availability |
 | --- | --- | --- |
-| Stronger correction | Optimized 64-bit `magic_dec` | Default published; tuned per channel on request |
+| Stronger correction | Optimized 64-bit `magic_dec` | on request for optimal |
 | Stronger correction | 4 KiB codeword | On request |
 | Stronger correction | 3-bit soft resolution | On request |
 | Stronger correction | Larger parity (modes 2 / 3) | On request |
@@ -263,7 +263,7 @@ configuration or re-targeting exercise:
 | Higher throughput / lower latency | 128 / 256 / 512-bit data plane | On request |
 | Lower power | Shorter codeword (1 KiB) | On request |
 | Lower power | Narrower data plane (32-bit), lower clock | On request |
-| More parity budget | Larger parity, if area allows | On request; each size verified over ≥1 TB |
+| More parity budget | Larger parity, if spare size allows | On request; each size verified over ≥1 TB |
 
 ## 11. Known limitations
 
