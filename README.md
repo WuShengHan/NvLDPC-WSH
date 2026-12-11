@@ -77,12 +77,11 @@ Full signal list, timing rules and a worked LLR example: **[FAQ.md](FAQ.md)**.
 | --- | --- | --- |
 | Codeword length | 2 KiB (modes 0, 1) | 1 KiB, 4 KiB, other geometries |
 | Parity configurations | 272 B (QLC), 208 B (TLC) | 304 B, 240 B, custom sizes |
-| Soft resolution | 2-bit soft plane | 3-bit soft plane |
+| LLR resolution | 2-bit | 2-bit/3-bit  |
 | Data interface width | 64-bit | 128 / 256 / 512-bit |
 | Early-completion handshake | `out_done` | `pre_done` (reduces I/O cycles) |
-| Tuning constant | Default `magic_dec` | Optimized per channel model |
-| RTL form | Flattened single file | Structured hierarchical source |
-| ASIC timing closure | — | Per node / library / SDC |
+| Tuning constant | Default `magic_dec` | Optimized  |
+| RTL form | Flattened single file | Flattened single file |
 
 ## Commercial services
 
