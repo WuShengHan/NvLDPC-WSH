@@ -88,54 +88,30 @@ using std::endl;
 using std::ofstream;
 using std::ifstream;
 
-#define IM1 2147483563
-#define IM2 2147483399
-#define AM (1.0/IM1)
-#define IMM1 (IM1-1)
-#define IA1 40014
-#define IA2 40692
-#define IQ1 53668
-#define IQ2 52774
-#define IR1 12211
-#define IR2 3791
-#define NTAB 32
-#define NDIV (1+IMM1/NTAB)
-#define EPS 1.2e-7
-#define RNMX (1.0-EPS)
-double ran2(long *idum)
-{
-    int j;
-    long k;
-    static long idum2=123456789;
-    static long iy=0;
-    static long iv[NTAB];
-    float temp;
-    if (*idum <= 0) { 
-        if (-(*idum) < 1) *idum=1; 
-        else *idum = -(*idum);
-        idum2 = (*idum);
-        for (j=NTAB+7;j>=0;j--) { 
-            k = (*idum)/IQ1;
-            *idum = IA1*(*idum-k*IQ1)-k*IR1;
-            if (*idum < 0) *idum += IM1;
-            if (j < NTAB) iv[j] = *idum;
+static unsigned long long xs_state[4];
+static inline unsigned long long xs_rotl(unsigned long long x, int k) {
+    return (x << k) | (x >> (64 - k));
+}
+static unsigned long long xs_next(void) {
+    const unsigned long long r = xs_rotl(xs_state[1] * 5, 7) * 9;
+    const unsigned long long t = xs_state[1] << 17;
+    xs_state[2] ^= xs_state[0];  xs_state[3] ^= xs_state[1];
+    xs_state[1] ^= xs_state[2];  xs_state[0] ^= xs_state[3];
+    xs_state[2] ^= t;            xs_state[3] = xs_rotl(xs_state[3], 45);
+    return r;
+}
+double ran2(long *idum) {
+    if (*idum <= 0) {
+        unsigned long long z = (unsigned long long)(-*idum);
+        for (int i = 0; i < 4; i++) {           // splitmix64 seeder
+            z += 0x9E3779B97F4A7C15ULL;
+            unsigned long long x = z;
+            x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9ULL;
+            x = (x ^ (x >> 27)) * 0x94D049BB133111EBULL;
+            xs_state[i] = x ^ (x >> 31);
         }
-        iy = iv[0];
     }
-    k = (*idum)/IQ1;
-    *idum = IA1*(*idum-k*IQ1)-k*IR1;
-    if (*idum < 0) *idum += IM1; 
-    
-    k = idum2/IQ2;
-    idum2 = IA2*(idum2-k*IQ2)-k*IR2;
-    if (idum2 < 0) idum2 += IM2;
-    
-    j  = iy/NDIV; 
-    iy = iv[j]-idum2; 
-    iv[j] = *idum; 
-    if (iy < 1) iy += IMM1;
-    if ((temp=AM*iy) > RNMX) return RNMX; 
-    else return temp;
+    return (xs_next() >> 11) * (1.0 / 9007199254740992.0);  // 53-bit mantissa
 }
 
 
