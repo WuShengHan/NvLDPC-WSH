@@ -30,8 +30,8 @@ hardware license. No royalty, no NDA required to evaluate.
 *Decoding throughput vs. injected random errors, modes 0/1. Normalized to a
 600 MHz clock; scales linearly with your achieved Fmax.*
 
-![Burst-error latency map](results/burst_m0.png)
-*Burst stress, mode 0: latency vs. burst start position and length.
+![Burst-error latency map](results/burst_m2.png)
+*Burst stress, mode 2: latency vs. burst start position and length.
 Full set: `results/burst_m0..m3.png`.*
 
 ## Maturity — what is verified
