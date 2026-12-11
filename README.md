@@ -1,6 +1,6 @@
 # NvLDPC-WSH
 
-**LDPC ECC IP for NAND flash controllers — SSD, UFS, eMMC, microSD.**
+**LDPC ECC IP for NAND flash controllers and Hard Drive — PCIE/SATA SSD, UFS, eMMC, uSD.**
 
 Synthesizable Verilog, encoder + decoder in one block, 64-bit data interface,
 2 KiB codeword family with two published parity configurations for TLC and QLC.
@@ -8,7 +8,7 @@ Free for academic, evaluation and commercial product use under a permissive
 hardware license. No royalty, no NDA required to evaluate.
 
 - **Technical documentation, interfaces, integration and simulation:** [FAQ.md](FAQ.md)
-- **Questions, bugs, unclear verification content:** [Issues](../../issues) · [Discussions](../../discussions) · WuShengHan@outlook.com
+- **Questions, unclear verification content:** · [Discussions](../../discussions) · WuShengHan@outlook.com
 - **Custom specifications and consulting:** WuShengHan@outlook.com
 
 ---
@@ -24,18 +24,17 @@ hardware license. No royalty, no NDA required to evaluate.
 | **Evidence, not adjectives** | Long-run FER/BLER characterization, burst-error stress and throughput figures under [`results/`](results/). Methodology and test volumes are stated in the FAQ. |
 | **Exit path** | If the published configuration does not fit your budget, the same architecture can be re-targeted — see [Commercial services](#commercial-services). |
 
-## Maturity — what is and is not verified
+## Maturity — what is verified
 
 Being explicit here saves both sides time.
 
 | Item | Status |
 | --- | --- |
 | RTL functional behavior vs. C reference model | Verified by co-simulation (cycle and result comparison) |
-| Long-run FER / BLER characterization | Published for modes 0 and 1 — see [`results/`](results/) |
+| Long-run FER / BLER Random Sim | Published for modes 0 and 1 — see [`results/`](results/) |
 | Burst-error stress | Published — `results/burst_m0..m3.png` |
 | FPGA synthesis + place & route | Completed, Xilinx high-end device — see [FAQ §9](FAQ.md#9-performance-and-area) |
-| ASIC timing closure on a specific node | **Not done.** Node/library-dependent; available as paid porting work |
-| Silicon-proven | **No.** This is FPGA-verified RTL, not taped-out silicon |
+
 
 ## Repository contents
 
@@ -57,7 +56,7 @@ Being explicit here saves both sides time.
 
 Run the full flow in a browser, no installation:
 
-**[Open in Google Colab](https://colab.research.google.com/github/WuShengHan/NvLDPC-WSH/blob/main/NvLDPC-WSH.ipynb)**
+**[https://colab.research.google.com/github/WuShengHan/NvLDPC-WSH/blob/main/NvLDPC-WSH.ipynb](https://colab.research.google.com/github/WuShengHan/NvLDPC-WSH/blob/main/NvLDPC-WSH.ipynb)**
 
 For a local build, tool versions, expected runtime and how to reproduce a
 specific data point, see [FAQ §7](FAQ.md#7-reproducing-the-simulation).
@@ -81,7 +80,7 @@ Full signal list, timing rules and a worked LLR example: **[FAQ.md](FAQ.md)**.
 | Soft resolution | 2-bit soft plane | 3-bit soft plane |
 | Data interface width | 64-bit | 128 / 256 / 512-bit |
 | Early-completion handshake | `out_done` | `pre_done` (reduces I/O cycles) |
-| Decoder tuning constant | Default `magic_dec` | Optimized per channel model |
+| Tuning constant | Default `magic_dec` | Optimized per channel model |
 | RTL form | Flattened single file | Structured hierarchical source |
 | ASIC timing closure | — | Per node / library / SDC |
 
