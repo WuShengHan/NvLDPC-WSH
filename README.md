@@ -1,6 +1,6 @@
 # NvLDPC-WSH
 
-**LDPC ECC IP for NAND flash controllers and Hard Drive — PCIE/SATA SSD, UFS, eMMC, uSD.**
+**LDPC ECC IP for NAND flash controllers — PCIE/SATA SSD, UFS, eMMC, uSD.**
 
 Synthesizable Verilog, encoder + decoder in one block, 64-bit data interface,
 2 KiB codeword family with two published parity configurations for TLC and QLC.
@@ -24,6 +24,16 @@ hardware license. No royalty, no NDA required to evaluate.
 | **Evidence, not adjectives** | Long-run FER/BLER characterization, burst-error stress and throughput figures under [`results/`](results/). Methodology and test volumes are stated in the FAQ. |
 | **Exit path** | If the published configuration does not fit your budget, the same architecture can be re-targeted — see [Commercial services](#commercial-services). |
 
+## Results at a glance
+
+![Throughput vs. random bit errors](results/throughput.png)
+*Decoding throughput vs. injected random errors, modes 0/1. Normalized to a
+600 MHz clock; scales linearly with your achieved Fmax.*
+
+![Burst-error latency map](results/burst_m0.png)
+*Burst stress, mode 0: latency vs. burst start position and length.
+Full set: `results/burst_m0..m3.png`.*
+
 ## Maturity — what is verified
 
 Being explicit here saves both sides time.
@@ -33,7 +43,7 @@ Being explicit here saves both sides time.
 | RTL functional behavior vs. C reference model | Verified by co-simulation (cycle and result comparison) |
 | Long-run FER / BLER Random Sim | Published for modes 0 and 1 — see [`results/`](results/) |
 | Burst-error stress | Published — `results/burst_m0..m3.png` |
-| FPGA synthesis + place & route | Completed, Xilinx high-end device — see [FAQ §9](FAQ.md#9-performance-and-area) |
+| Synthesis + place & route | Completed — see [FAQ §9](FAQ.md#9-design-trade-offs) |
 
 
 ## Repository contents
@@ -48,9 +58,9 @@ Being explicit here saves both sides time.
 | `FAQ.md` | Specification, interfaces, integration guide, verification methodology |
 | `LICENSE`, `SOLDERPAD-2.1.txt`, `NOTICE` | License texts and attribution notices |
 
-> The published RTL is a flattened single file, optimized for tool
-> compatibility rather than human readability. A structured, hierarchical
-> source with named sub-blocks is available under a commercial engagement.
+> The RTL is distributed as a flattened single file for tool compatibility.
+> Integration support, custom configurations and porting are available
+> under a commercial engagement.
 
 ## Quick start
 
@@ -144,10 +154,7 @@ content — including cases where you cannot reproduce a published figure.
 - **[Discussions](../../discussions)** — integration questions, channel modeling, configuration advice
 - **WuShengHan@outlook.com** — anything confidential, or commercial scope
 
-A report template that makes problems reproducible is in
-[FAQ §13](FAQ.md#13-reporting-a-problem). Independent comparison against other
-ECC solutions is welcome — please state the channel model and test volume so the
-comparison is apples-to-apples.
+Independent comparison against other ECC solutions is welcome — please state the channel model and test volume so the comparison is apples-to-apples.
 
 ## License
 

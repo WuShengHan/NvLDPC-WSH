@@ -1,3 +1,7 @@
+// Copyright 2012-2026 Wu ShengHan
+// SPDX-License-Identifier: Apache-2.0
+// NvLDPC-WSH demo harness. Source: https://github.com/WuShengHan/NvLDPC-WSH
+// See LICENSE and NOTICE. Provided "AS IS", no warranty.
 #include <iostream>
 #include <fstream>
 
@@ -677,7 +681,7 @@ void job_thread(pthrd_input *input)
                  {
                      if( dec_bit[idx+jj]<0 )       hb_tmp |= (0x1ULL<<jj);
                  }
-                 dec_cw[ii]  = hb_tmp ;
+                 dec_cw[kk]  = hb_tmp ;
              }
              // need crc help
              dec_ok &= info_source( dec_cw, var_N - check_M, 0);

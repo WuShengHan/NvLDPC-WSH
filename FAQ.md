@@ -12,11 +12,9 @@ Business terms, licensing scope and consulting options are in [README.md](README
 6. [Decoder flow and LLR mapping](#6-decoder-flow-and-llr-mapping)
 7. [Reproducing the simulation](#7-reproducing-the-simulation)
 8. [Verification methodology](#8-verification-methodology)
-9. [Performance and area](#9-performance-and-area)
-10. [Design trade-offs](#10-design-trade-offs)
-11. [Known limitations](#11-known-limitations)
-12. [Q&A](#12-qa)
-13. [Reporting a problem](#13-reporting-a-problem)
+9. [Design trade-offs](#9-design-trade-offs)
+10. [Known limitations](#10-known-limitations)
+11. [Q&A](#11-qa)
 
 ---
 
@@ -71,7 +69,7 @@ harness; **confirm widths and directions against the module header of
 | --- | --- |
 | `which_code` | Mode select (0 / 1 in this release) |
 | `enc0_h1s2` | Operation: 0 = encode, 1 = hard-input decode, 2 = soft-input decode |
-| `max_iter` | Iteration cap (48 in the published demo) |
+| `max_iter` | Iteration cap (36 in the published demo) |
 | `llr_sb` | 32-bit LLR lookup table, 8 entries × 4 bits — see [§6](#6-decoder-flow-and-llr-mapping) |
 | `magic_dec` | 64-bit tuning constant |
 
@@ -177,7 +175,7 @@ the harness). That characterization is the real work, and it is channel-specific
 
 ### Browser (no installation)
 
-**[Open in Google Colab](https://colab.research.google.com/github/WuShengHan/NvLDPC-WSH/blob/main/NvLDPC-WSH.ipynb)**
+** https://colab.research.google.com/github/WuShengHan/NvLDPC-WSH/blob/main/NvLDPC-WSH.ipynb **
 
 The notebook builds the environment, runs the AVX2 reference model, optionally
 co-simulates the Verilated RTL, and plots the results.
@@ -265,7 +263,7 @@ configuration or re-targeting exercise:
 | Lower power | Narrower data plane (32-bit), lower clock | On request |
 | More parity budget | Larger parity, if spare size allows | On request; each size verified over ≥1 TB |
 
-## 11. Known limitations
+## 10. Known limitations
 
 - Modes 2 and 3, 1 KiB and 4 KiB families are **not** in this release.
 - `pre_done` is **not** in the published RTL; completion is signalled by `out_done`.
@@ -275,7 +273,7 @@ configuration or re-targeting exercise:
 - `libwsh.so` is x86-64 Linux with AVX2; it is not a portable library and
   requires the harness to supply `magic_dec` and `max_iter`.
 
-## 12. Q&A
+## 11. Q&A
 
 ### Q1. What do I need to do in my own product if I use this IP?
 Comply with Apache-2.0 §4: keep the license and notices, mark modified files,
