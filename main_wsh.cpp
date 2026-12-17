@@ -610,7 +610,7 @@ void sim_burst(pthrd_input *input)
         cout << ">>> Running Burst Error Simulation...max inject = "<< max_inj << endl;
         if((*p_magic_dec) == 0x4130c50a100f0af7ULL)
         {
-            printf("Warning: magic_dec is not for burst noise (NOT OPIMIZED). Plz contact NvLDPC-WSH author.\n");
+            printf("Warning: magic_dec is not OPTIMIZED for burst noise. Plz contact NvLDPC-WSH author.\n");
         }           
         point_plot *result = (point_plot *)malloc(max_ii * sizeof(point_plot));
 
@@ -837,7 +837,7 @@ int main(int argc, char** argv)
     #else
     if((*p_magic_dec) == 0x4130c50a100f0af7ULL)
     {
-        printf("Warning: magic_dec is not for random noise (NOT OPIMIZED). Plz contact NvLDPC-WSH author.\n");
+        printf("Warning: magic_dec is not OPTIMIZED for random noise. Plz contact NvLDPC-WSH author.\n");
     }
     for( sn=sn_start, longi=0; sn<=sn_end  ; sn=sn+sn_step, longi=0 )
     #endif
