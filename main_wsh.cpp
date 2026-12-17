@@ -245,10 +245,6 @@ void bpsk_awgn( __m256i m256z[], long *idum, double var, int *tx_code, char *lra
         if( (v2<0)^(tx_code[2*i+1]==1) )  num_awgn++;
 
     }
-    if((*p_magic_dec) == 0x4130c50a100f0af7ULL)
-    {
-        printf("Warning: magic_dec is not for random noise (NOT OPIMIZED). Plz contact NvLDPC-WSH author.\n");
-    }
     if(num_awgn>=max_hist)
     {
         num_awgn = max_hist-1;
@@ -267,11 +263,7 @@ void bpsk_burst(int *tx_code, char *lratio, int err_start, int num_inject)
     {
         int idx = (err_start + i) % var_N;
         lratio[idx] = (-1)*lratio[idx];       
-    }
-    if((*p_magic_dec) == 0x4130c50a100f0af7ULL)
-    {
-        printf("Warning: magic_dec is not for burst noise (NOT OPIMIZED). Plz contact NvLDPC-WSH author.\n");
-    }    
+    } 
 }
 
 unsigned long lfsr113(void) {
@@ -616,7 +608,10 @@ void sim_burst(pthrd_input *input)
         int max_inj    = 135;
         int max_ii     = (int)((max_inj/1.0/step)+2)*(int)((var_N/4.0/step)+2);
         cout << ">>> Running Burst Error Simulation...max inject = "<< max_inj << endl;
-        
+        if((*p_magic_dec) == 0x4130c50a100f0af7ULL)
+        {
+            printf("Warning: magic_dec is not for burst noise (NOT OPIMIZED). Plz contact NvLDPC-WSH author.\n");
+        }           
         point_plot *result = (point_plot *)malloc(max_ii * sizeof(point_plot));
 
         for (int err_start = 0; err_start < var_N; err_start+=(step*4)) 
@@ -840,6 +835,10 @@ int main(int argc, char** argv)
     for( j=0; j<k; j++ )   cnt_plot[1][j] = 0;
     for( sn=sn_end,   longi=0; sn>=sn_start; sn=sn-sn_step )
     #else
+    if((*p_magic_dec) == 0x4130c50a100f0af7ULL)
+    {
+        printf("Warning: magic_dec is not for random noise (NOT OPIMIZED). Plz contact NvLDPC-WSH author.\n");
+    }
     for( sn=sn_start, longi=0; sn<=sn_end  ; sn=sn+sn_step, longi=0 )
     #endif
     {
