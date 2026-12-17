@@ -1,6 +1,36 @@
 NUM_VAR       = 18688 ;
 NUM_CHK       = 2176 ;
 max_iter      = 48 ;
+SNR           = 4.7 ;(dB)
+Error_Bit     = 250885 ;
+Error_Block   = 1200 ;
+Total_Block   = 1205 ;
+Average_Error = 187 ;
+BLER          = 0.995851 ; -0.018058dB
+------------------------------------------------------- 
+NUM_VAR       = 18688 ;
+NUM_CHK       = 2176 ;
+max_iter      = 48 ;
+SNR           = 4.9 ;(dB)
+Error_Bit     = 166391 ;
+Error_Block   = 900 ;
+Total_Block   = 1106 ;
+Average_Error = 171 ; 
+BLER          = 0.813743 ; -0.895126dB
+------------------------------------------------------- 
+NUM_VAR       = 18688 ;
+NUM_CHK       = 2176 ;
+max_iter      = 48 ;
+SNR           = 5.1 ;(dB)
+Error_Bit     = 50636 ;
+Error_Block   = 300 ;
+Total_Block   = 1011 ;
+Average_Error = 152 ; 
+BLER          = 0.296736 ; -5.2763dB
+------------------------------------------------------- 
+NUM_VAR       = 18688 ;
+NUM_CHK       = 2176 ;
+max_iter      = 48 ;
 SNR           = 5.3 ;(dB)
 Error_Bit     = 46269 ;
 Error_Block   = 300 ;
