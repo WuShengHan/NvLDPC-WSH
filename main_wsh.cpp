@@ -247,7 +247,7 @@ void bpsk_awgn( __m256i m256z[], long *idum, double var, int *tx_code, char *lra
     }
     if((*p_magic_dec) == 0x4130c50a100f0af7ULL)
     {
-        printf("Warning: magic_dec is not for random noise (NOT OPIMIZED). Plz contact NvLDPC-WSH author.\n")
+        printf("Warning: magic_dec is not for random noise (NOT OPIMIZED). Plz contact NvLDPC-WSH author.\n");
     }
     if(num_awgn>=max_hist)
     {
@@ -270,7 +270,7 @@ void bpsk_burst(int *tx_code, char *lratio, int err_start, int num_inject)
     }
     if((*p_magic_dec) == 0x4130c50a100f0af7ULL)
     {
-        printf("Warning: magic_dec is not for burst noise (NOT OPIMIZED). Plz contact NvLDPC-WSH author.\n")
+        printf("Warning: magic_dec is not for burst noise (NOT OPIMIZED). Plz contact NvLDPC-WSH author.\n");
     }    
 }
 
