@@ -21,7 +21,7 @@ hardware license. No royalty, no NDA required to evaluate.
 | **Spare-area economics** | Published parity budgets per 2 KiB codeword, directly convertible to NAND page overhead. See the [code parameter table](FAQ.md#1-code-parameters). |
 | **Integration effort** | Single-file RTL, one clock, 64-bit data plane, encoder and decoder share the same block. Configuration is static per codeword — see [SDC guidance](FAQ.md#4-configuration-and-timing-constraints). |
 | **Software schedule** | Bit-true AVX2 C reference model (`libwsh.so`). Firmware and algorithm teams can start before RTL integration, and compare against RTL cycle-by-cycle. |
-| **Evidence, not adjectives** | Long-run FER/BLER characterization, burst-error stress and throughput figures under [`results/`](results/). Methodology and test volumes are stated in the FAQ. |
+| **Evidence, not adjectives** | Long-run FER/BLER characterization, burst-error stress and throughput figures under [`results/`](results/). Implementation figures under [`Impl/`]. Methodology and test volumes are stated in the FAQ. |
 | **Exit path** | If the published configuration does not fit your budget, the same architecture can be re-targeted — see [Commercial services](#commercial-services). |
 
 ## Results at a glance
@@ -29,10 +29,15 @@ hardware license. No royalty, no NDA required to evaluate.
 ![Throughput vs. random bit errors](results/throughput.png)
 *Decoding throughput vs. injected random errors, modes 0/1. Normalized to a
 600 MHz clock; scales linearly with your achieved Fmax.*
+_The 600 MHz normalization is conservative: the published OpenROAD/ASAP7
+reference run closes at ~700 MHz post-global-route (see `Impl/`)._
 
 ![Burst-error latency map](results/burst_m2.png)
 *Burst stress, mode 2: latency vs. burst start position and length.
 Full set: `results/burst_m0..m3.png`.*
+
+![Burst-error latency map](Impl/gds_u85r_full.png)
+*ASAP7 7 nm reference implementation: ~344.5k NAND2-equivalent gates, 0.0301 mm², ~700 MHz post-GR at 80% utilization.
 
 ## Maturity — what is verified
 
@@ -43,7 +48,7 @@ Being explicit here saves both sides time.
 | RTL functional behavior vs. C reference model | Verified by co-simulation (cycle and result comparison) |
 | Long-run FER / BLER Random Sim | Published for modes 0 and 1 — see [`results/`](results/) |
 | Burst-error stress | Published — `results/burst_m0..m3.png` |
-| Synthesis + place & route | Completed — see [FAQ §9](FAQ.md#9-design-trade-offs) |
+| Synthesis + place & route | Completed on OpenROAD / ASAP7 (7 nm) — published in [`Impl/`](Impl/) |
 
 
 ## Repository contents

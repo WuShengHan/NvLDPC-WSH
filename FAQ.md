@@ -263,6 +263,22 @@ configuration or re-targeting exercise:
 | Lower power | Narrower data plane (32-bit), lower clock | On request |
 | More parity budget | Larger parity, if spare size allows | On request; each size verified over ≥1 TB |
 
+### 9.1 Published implementation baseline (OpenROAD / ASAP7)
+
+| Metric | Result |
+| --- | --- |
+| Cell area (logic only) | 30,137.9 um^2 (0.0301 mm^2), 34.65% sequential |
+| Gate count | ~344.5k NAND2-equivalent |
+| Flip-flops | 27,550 (async set/reset), 0 latches |
+| Synthesis Fmax | ~721 MHz (1,387 ps, with static-config constraints) |
+| Post-GR Fmax (estimated) | 700 / 699 / 692 MHz at 70 / 80 / 85% utilization |
+| Routability limit | 85% utilization, zero GR congestion overflow |
+
+Flow, tool versions and layout views: `Impl/`. Post-GR STA is an estimate,
+not signoff; the external information/sign buffers (§3) are NOT included
+in the area figures.
+
+
 ## 10. Known limitations
 
 - Modes 2 and 3, 1 KiB and 4 KiB families are **not** in this release.
