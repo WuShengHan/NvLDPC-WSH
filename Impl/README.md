@@ -13,4 +13,4 @@ PDK: OpenROAD-flow-scripts asap7 platform
 |Cells|220,136 (FF 27,550 all DFFASRHQNx1 async set/reset type, Comb 192,586, latch 0) |
 |SYN peak|**Est. 721 MHz**(min period 1,387ps; reg-to-reg including I/O+ multicycle path constraint)|
 |APR max freq.(post-GR STA estimated)|util 80%  **699 MHz**, util 85%  **692 MHz**, util 70%  **700 MHz**|
-|Max feasible utilization|**85%** (GR congestion overflow 0); 88% GR congestion 21 輪 extra iteration aborted without resolving, 90% GP failed directly|
+|Max feasible utilization|**85%** (GR congestion overflow 0); 88% GR congestion 21 round extra iteration aborted without resolving, 90% GP failed directly|
