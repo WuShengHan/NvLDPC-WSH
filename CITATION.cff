@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "NvLDPC-WSH: LDPC ECC IP for NAND flash controllers"
+message: "If you use this LDPC-WSH IP in your product or research, please cite it as below."
+type: software
+authors:
+  - family-names: Wu
+    given-names: ShengHan
+repository-code: "https://github.com/WuShengHan/NvLDPC-WSH"
+license: Apache-2.0
+version: 1.0.0
+date-released: "2026-12-11"
+keywords:
+  - LDPC
+  - ECC 
+  - NAND flash
+  - Storage
+  - Verilog
+  - IP core
